@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Chair Catalog</h2>
+      <p class="text-muted">Browse all chairs added by users.</p>
+    </div>
+    <% if (currentUser) { %>
+      <a class="btn btn-primary" href="/chairs/new">Add New Chair</a>
+    <% } %>
+  </div>
+  <% if (chairs.length === 0) { %>
+    <div class="alert alert-info">No chairs available yet. Be the first to add one!</div>
+  <% } %>
+  <div class="row">
+    <% chairs.forEach((chair) => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card chair-card h-100">
+          <img src="<%= chair.imageUrl %>" class="card-img-top" alt="<%= chair.name %>" />
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title"><%= chair.name %></h5>
+            <p class="card-text mb-1"><strong>Type:</strong> <%= chair.type %></p>
+            <p class="card-text mb-1"><strong>Material:</strong> <%= chair.material %></p>
+            <p class="card-text text-muted mb-2"><%= chair.description %></p>
+            <div class="mt-auto">
+              <p class="price mb-2">$<%= chair.price.toFixed(2) %></p>
+              <p class="text-muted small">Added by: <%= chair.createdBy?.name || 'Unknown' %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('partials/footer') %>

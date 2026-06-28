@@ -1,0 +1,73 @@
+$primary: #007bff;
+$body-bg: #f8f9fa;
+$text-color: #343a40;
+$card-bg: #ffffff;
+$border-radius: 0.75rem;
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: $body-bg;
+  color: $text-color;
+}
+
+.main-content {
+  min-height: calc(100vh - 136px);
+}
+
+.hero {
+  background: linear-gradient(135deg, rgba($primary, 0.95), rgba(0, 123, 255, 0.65));
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.feature-card {
+  background: $card-bg;
+  border-radius: $border-radius;
+  border: 1px solid rgba($text-color, 0.08);
+}
+
+.chair-card {
+  border-radius: $border-radius;
+  overflow: hidden;
+  border: 1px solid rgba($text-color, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chair-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+}
+
+.chair-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+footer.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  border-radius: $border-radius;
+}
+
+.btn-primary {
+  background-color: $primary;
+  border-color: $primary;
+}
+
+.alert {
+  border-radius: $border-radius;
+}
+
+@media (max-width: 768px) {
+  .chair-card img {
+    height: 180px;
+  }
+}

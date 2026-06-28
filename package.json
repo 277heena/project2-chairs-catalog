@@ -1,0 +1,32 @@
+{
+  "name": "project2-chairs-catalog",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Chairs Catalog Web App for WEB 602 Project 2",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "sass": "sass public/scss/style.scss public/css/style.css --watch",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js"
+  },
+  "keywords": ["chairs", "catalog", "express", "mongoose", "pwa"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "connect-mongo": "^4.6.0",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.10",
+    "express": "^4.18.2",
+    "express-session": "^1.17.4",
+    "method-override": "^3.0.0",
+    "mongoose": "^7.5.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.1",
+    "sass": "^1.83.2",
+    "supertest": "^7.2.2"
+  }
+}
